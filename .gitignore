@@ -1,0 +1,38 @@
+# Dependencies and local caches
+node_modules/
+.npm/
+*.tsbuildinfo
+
+# Local environment and agent configuration
+.env
+.env.*
+!.env.example
+.codex/
+.agents/
+
+# Local output, test reports, and analysis tool directories/symlinks
+/outputs/
+test-results/
+playwright-report/
+/blob-report/
+/.metrics
+/coverage
+/target
+*.log
+
+# Local brainstorming sessions and implementation drafts
+.superpowers/
+.brainstorm/
+brainstorm/
+/docs/superpowers/
+/docs/implementation-plan.md
+/docs/community-listing.md
+
+# Machine-specific files
+.DS_Store
+.idea/
+*.swp
+*.swo
+
+# Keep dist/, assets/, and docs/third-party-notices.txt in Git:
+# the development plugin runs directly from the checked-in build.

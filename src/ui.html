@@ -1,0 +1,697 @@
+<!doctype html>
+<!-- THIRD_PARTY_NOTICES -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+      /* FONT_STYLES */
+      /* shadcn/ui Neutral tokens and component recipes, adapted to native controls. */
+      :root {
+        color-scheme: light;
+        --background: oklch(1 0 0);
+        --foreground: oklch(0.145 0 0);
+        --card: oklch(1 0 0);
+        --popover: oklch(1 0 0);
+        --primary: oklch(0.205 0 0);
+        --primary-foreground: oklch(0.985 0 0);
+        --muted: oklch(0.97 0 0);
+        --muted-foreground: oklch(0.556 0 0);
+        --accent: oklch(0.97 0 0);
+        --border: oklch(0.922 0 0);
+        --input: oklch(0.922 0 0);
+        --ring: oklch(0.708 0 0);
+        --destructive: oklch(0.577 0.245 27.325);
+        --switch-thumb: var(--background);
+        --switch-checked-thumb: var(--background);
+        --textarea-background: transparent;
+        --sun-transform: rotate(0) scale(1);
+        --moon-transform: rotate(90deg) scale(0);
+        --radius: 0.625rem;
+        --radius-md: calc(var(--radius) - 2px);
+        --font-sans: 'Geist Variable', sans-serif;
+        --font-mono: 'Geist Mono Variable', monospace;
+        --text-title: 18px;
+        --leading-title: 26px;
+        --weight-title: 600;
+        --text-body: 14px;
+        --leading-body: 20px;
+        --weight-body: 400;
+        --text-label: 14px;
+        --leading-label: 20px;
+        --weight-label: 500;
+        --text-caption: 12px;
+        --leading-caption: 18px;
+        --text-code: 12px;
+        --leading-code: 20px;
+      }
+      :root:is(.figma-dark, .dark):not([data-theme='light']),
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+        --background: oklch(0.145 0 0);
+        --foreground: oklch(0.985 0 0);
+        --card: oklch(0.205 0 0);
+        --popover: oklch(0.205 0 0);
+        --primary: oklch(0.922 0 0);
+        --primary-foreground: oklch(0.205 0 0);
+        --muted: oklch(0.269 0 0);
+        --muted-foreground: oklch(0.708 0 0);
+        --accent: oklch(0.269 0 0);
+        --border: oklch(1 0 0 / 10%);
+        --input: oklch(1 0 0 / 15%);
+        --ring: oklch(0.556 0 0);
+        --destructive: oklch(0.704 0.191 22.216);
+        --switch-thumb: var(--foreground);
+        --switch-checked-thumb: var(--primary-foreground);
+        --textarea-background: color-mix(in oklch, var(--input) 30%, transparent);
+        --sun-transform: rotate(-90deg) scale(0);
+        --moon-transform: rotate(0) scale(1);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+      }
+      body {
+        background: var(--background);
+        color: var(--foreground);
+        font: var(--weight-body) var(--text-body)/var(--leading-body) var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      main {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        height: 100%;
+        min-height: 560px;
+        padding: 24px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      .type-title {
+        font: var(--weight-title) var(--text-title)/var(--leading-title) var(--font-sans);
+        letter-spacing: -0.025em;
+      }
+      .type-label {
+        font: var(--weight-label) var(--text-label)/var(--leading-label) var(--font-sans);
+      }
+      .type-caption {
+        font: 400 var(--text-caption)/var(--leading-caption) var(--font-sans);
+        color: var(--muted-foreground);
+      }
+      .type-code {
+        font: 400 var(--text-code)/var(--leading-code) var(--font-mono);
+      }
+      .icon {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .selection,
+      .preview-heading,
+      .actions {
+        display: flex;
+        align-items: center;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      header .selection {
+        flex: 1;
+      }
+      .selection {
+        gap: 10px;
+        min-width: 0;
+      }
+      .selection > .icon {
+        color: var(--muted-foreground);
+      }
+      .selection-info {
+        min-width: 0;
+        flex: 1;
+      }
+      #name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      #dimensions {
+        font-size: 11px;
+        line-height: 16px;
+      }
+      .settings {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--background);
+        flex: none;
+      }
+      summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 16px;
+        cursor: pointer;
+        list-style: none;
+        border-radius: var(--radius-md);
+        user-select: none;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary:hover {
+        background: var(--accent);
+      }
+      summary .icon {
+        color: var(--muted-foreground);
+        transition: transform 0.15s;
+      }
+      details[open] summary .icon {
+        transform: rotate(180deg);
+      }
+      .settings-body {
+        padding: 0 16px 14px;
+      }
+      .setting {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 38px;
+      }
+      .setting > label:first-child,
+      .setting > .setting-label {
+        flex: 1;
+        cursor: pointer;
+      }
+      input,
+      button,
+      textarea {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:disabled,
+      input:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+      }
+      :is(button, input, textarea, summary):focus-visible {
+        outline: none;
+        border-color: var(--ring);
+        box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent);
+      }
+      .switch {
+        appearance: none;
+        margin: 0;
+        width: 32px;
+        height: 18.4px;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        background: var(--input);
+        box-shadow: 0 1px 2px #0000000d;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background 0.15s;
+      }
+      .switch::before {
+        content: '';
+        display: block;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--switch-thumb);
+        transition: transform 0.15s;
+      }
+      .switch:checked {
+        background: var(--primary);
+      }
+      .switch:checked::before {
+        transform: translateX(14px);
+        background: var(--switch-checked-thumb);
+      }
+      .icon-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        height: 28px;
+        width: 28px;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        background: transparent;
+        color: var(--muted-foreground);
+      }
+      .icon-button:hover {
+        background: var(--accent);
+        color: var(--foreground);
+      }
+      .info .icon {
+        width: 14px;
+        height: 14px;
+      }
+      .tooltip {
+        position: absolute;
+        z-index: 5;
+        right: 0;
+        top: calc(100% + 6px);
+        width: min(300px, 100%);
+        padding: 12px 14px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--popover);
+        color: var(--foreground);
+        box-shadow: 0 4px 16px #0002;
+        font-size: 12px;
+        line-height: 18px;
+      }
+      .tooltip p + p {
+        margin-top: 8px;
+        color: var(--muted-foreground);
+      }
+      .tooltip-example {
+        margin: 10px 0 0;
+      }
+      .tooltip-example figcaption {
+        margin-bottom: 4px;
+        color: var(--muted-foreground);
+      }
+      .tooltip-example pre {
+        margin: 0;
+        padding: 8px;
+        border-radius: 4px;
+        background: var(--muted);
+        font: 400 var(--text-code)/var(--leading-code) var(--font-mono);
+        overflow-x: auto;
+      }
+      .tooltip-example code {
+        font: inherit;
+      }
+      .size-setting {
+        margin-top: 8px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+      }
+      .toggle-group {
+        display: inline-flex;
+        border: 1px solid var(--input);
+        border-radius: var(--radius-md);
+        padding: 2px;
+        gap: 2px;
+      }
+      .toggle {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 39px;
+        height: 28px;
+        border-radius: 4px;
+        color: var(--muted-foreground);
+        font: 12px/1 var(--font-mono);
+        cursor: pointer;
+      }
+      .toggle input {
+        appearance: none;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        border-radius: inherit;
+        cursor: pointer;
+      }
+      .toggle span {
+        pointer-events: none;
+        position: relative;
+      }
+      .toggle:has(input:checked) {
+        background: var(--accent);
+        color: var(--foreground);
+      }
+      .toggle:hover {
+        color: var(--foreground);
+      }
+      .rem-setting {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .rem-input {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      #rem-base {
+        width: 66px;
+        height: 28px;
+        padding: 4px 6px;
+        border: 1px solid var(--input);
+        border-radius: 6px;
+        background: transparent;
+        color: var(--foreground);
+        font-family: var(--font-mono);
+        font-size: 12px;
+      }
+      .preview {
+        flex: 1;
+        min-height: 120px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .preview-heading {
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .preview-meta {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+      }
+      #metrics {
+        font-size: 11px;
+      }
+      textarea {
+        display: block;
+        flex: 1;
+        min-height: 72px;
+        width: 100%;
+        padding: 12px;
+        resize: none;
+        border: 1px solid var(--input);
+        border-radius: var(--radius-md);
+        background: var(--textarea-background);
+        color: var(--foreground);
+        box-shadow: 0 1px 2px #0000000d;
+        tab-size: 2;
+      }
+      textarea::placeholder {
+        color: var(--muted-foreground);
+      }
+      footer {
+        flex: none;
+      }
+      .actions {
+        justify-content: flex-end;
+        gap: 8px;
+      }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 36px;
+        padding: 8px 14px;
+        white-space: nowrap;
+        border: 1px solid transparent;
+        border-radius: var(--radius-md);
+        background: var(--primary);
+        color: var(--primary-foreground);
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 20px;
+        box-shadow: 0 1px 2px #0000000d;
+      }
+      .button:hover:not(:disabled) {
+        background: color-mix(in oklch, var(--primary) 90%, transparent);
+      }
+      .button.outline {
+        border-color: var(--input);
+        background: var(--background);
+        color: var(--foreground);
+      }
+      .button.outline:hover:not(:disabled) {
+        background: var(--accent);
+      }
+      .theme-toggle {
+        position: relative;
+        width: 36px;
+        padding: 0;
+        flex-shrink: 0;
+      }
+      .theme-toggle .icon {
+        width: 18px;
+        height: 18px;
+        transition: transform 0.2s;
+      }
+      .theme-sun {
+        transform: var(--sun-transform);
+      }
+      .theme-moon {
+        position: absolute;
+        transform: var(--moon-transform);
+      }
+      #status {
+        margin-top: 10px;
+        min-height: 36px;
+        overflow-wrap: anywhere;
+      }
+      #status[data-error='true'] {
+        color: var(--destructive);
+      }
+      @media (max-width: 400px) {
+        main {
+          padding: 20px;
+          gap: 16px;
+        }
+        .type-title {
+          font-size: 16px;
+        }
+        .settings-body {
+          padding-inline: 12px;
+        }
+        summary {
+          padding-inline: 12px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-frame" viewBox="0 0 24 24">
+          <path d="M4 9h16M4 15h16M9 4v16M15 4v16" />
+        </symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 16v-4m0-4h.01" />
+        </symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24">
+          <rect width="14" height="14" x="8" y="8" rx="2" />
+          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+        </symbol>
+        <symbol id="i-download" viewBox="0 0 24 24">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+        </symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24">
+          <path
+            d="M3 12a9 9 0 0 1 15.4-6.4L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.4 6.4L3 16M8 16H3v5"
+          />
+        </symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2M12 20v2m4.93-17.07 1.42-1.42M4.93 19.07l1.42-1.42M2 12h2m16 0h2M6.35 6.35 4.93 4.93m14.14 14.14-1.42-1.42"
+          />
+        </symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24">
+          <path
+            d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6.25 6.25 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <main>
+      <header>
+        <section class="selection" aria-label="Selected frame">
+          <svg class="icon" aria-hidden="true"><use href="#i-frame" /></svg>
+          <div class="selection-info">
+            <div id="name" class="type-label">No frame selected</div>
+            <div id="dimensions" class="type-caption">Choose a frame or component in Figma.</div>
+          </div>
+        </section>
+        <button
+          id="theme-toggle"
+          class="button outline theme-toggle"
+          type="button"
+          aria-label="Dark theme"
+          aria-pressed="false"
+          title="Switch to dark theme"
+        >
+          <svg class="icon theme-sun" aria-hidden="true"><use href="#i-sun" /></svg>
+          <svg class="icon theme-moon" aria-hidden="true"><use href="#i-moon" /></svg>
+        </button>
+      </header>
+      <details class="settings">
+        <summary class="type-label">
+          Advanced settings<svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg>
+        </summary>
+        <div class="settings-body">
+          <div class="setting">
+            <label for="instructions">Copy with prompt</label
+            ><input id="instructions" class="switch" type="checkbox" role="switch" />
+          </div>
+          <div class="setting">
+            <label for="indentation">Use indentation</label
+            ><button
+              class="icon-button info"
+              aria-label="About indentation"
+              aria-expanded="false"
+              aria-controls="indentation-help"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#i-info" /></svg></button
+            ><input
+              id="indentation"
+              class="switch"
+              type="checkbox"
+              role="switch"
+              checked
+              aria-describedby="indentation-help"
+            />
+            <div id="indentation-help" class="tooltip" role="tooltip" hidden>
+              <p>
+                Add two spaces per level to child headings and properties. Heading markers (#) stay
+                in place.
+              </p>
+              <figure class="tooltip-example">
+                <figcaption>Before · Off</figcaption>
+                <pre><code># Frame: Screen
+## Layer: Card
+### Layer: Title
+- type: Text</code></pre>
+              </figure>
+              <figure class="tooltip-example">
+                <figcaption>After · On</figcaption>
+                <pre><code># Frame: Screen
+  ## Layer: Card
+    ### Layer: Title
+    - type: Text</code></pre>
+              </figure>
+            </div>
+          </div>
+          <div class="setting">
+            <label for="assets">Download with images</label
+            ><button
+              class="icon-button info"
+              aria-label="About image downloads"
+              aria-expanded="false"
+              aria-controls="assets-help"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#i-info" /></svg></button
+            ><input
+              id="assets"
+              class="switch"
+              type="checkbox"
+              role="switch"
+              aria-describedby="assets-help"
+            />
+            <div id="assets-help" class="tooltip" role="tooltip" hidden>
+              <p>
+                Download a ZIP containing the Markdown file and original images / SVG in an assets
+                folder.
+              </p>
+              <p>
+                The Markdown links to those files. Give your agent the whole ZIP or its extracted
+                contents. Copy always contains text only.
+              </p>
+            </div>
+          </div>
+          <div class="setting size-setting">
+            <span id="sizes-label" class="setting-label">Sizes</span>
+            <div class="toggle-group" role="radiogroup" aria-labelledby="sizes-label">
+              <label class="toggle"
+                ><input type="radio" name="unit" value="px" aria-label="px" checked /><span
+                  >px</span
+                ></label
+              >
+              <label class="toggle"
+                ><input type="radio" name="unit" value="pt" aria-label="pt" /><span>pt</span></label
+              >
+              <label class="toggle"
+                ><input type="radio" name="unit" value="rem" aria-label="rem" /><span
+                  >rem</span
+                ></label
+              >
+            </div>
+          </div>
+          <div id="rem-setting" class="rem-setting type-caption" hidden>
+            <label for="rem-base">Root font size · 1rem</label
+            ><span class="rem-input"
+              ><input id="rem-base" type="number" min="0.01" step="any" value="16" required /><span
+                >px</span
+              ></span
+            >
+          </div>
+        </div>
+      </details>
+      <section class="preview" aria-label="Markdown preview">
+        <div class="preview-heading">
+          <label for="output" class="type-label">MD preview</label>
+          <div class="preview-meta">
+            <span id="metrics" class="type-caption"></span
+            ><button
+              id="refresh"
+              class="icon-button"
+              aria-label="Refresh preview"
+              title="Refresh preview"
+              disabled
+            >
+              <svg class="icon" aria-hidden="true"><use href="#i-refresh" /></svg>
+            </button>
+          </div>
+        </div>
+        <textarea
+          id="output"
+          class="type-code"
+          readonly
+          spellcheck="false"
+          placeholder="Your Markdown will appear here.&#10;Select a frame or component to start."
+          aria-describedby="status"
+        ></textarea>
+      </section>
+      <footer>
+        <div class="actions">
+          <button id="download" class="button outline" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg
+            ><span id="download-label">Download</span></button
+          ><button id="copy" class="button" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg><span>Copy</span>
+          </button>
+        </div>
+        <p id="status" class="type-caption" role="status" aria-live="polite">
+          Select one frame to preview its Markdown.
+        </p>
+      </footer>
+    </main>
+    <script>
+      /* UI_SCRIPT */
+    </script>
+  </body>
+</html>

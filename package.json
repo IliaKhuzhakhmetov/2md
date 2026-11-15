@@ -1,0 +1,54 @@
+{
+  "name": "figma-2md",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Export Figma frames to Markdown for AI coding agents, with layout, styles, text, and optional image assets. Runs locally in Figma.",
+  "author": {
+    "name": "Ilia Khuzhakhmetov",
+    "email": "huzhah@gmail.com"
+  },
+  "license": "MIT",
+  "bugs": {
+    "email": "huzhah@gmail.com",
+    "url": "https://t.me/huzhah"
+  },
+  "keywords": [
+    "figma",
+    "figma-plugin",
+    "figma-to-markdown",
+    "markdown",
+    "design-handoff",
+    "ai-coding",
+    "coding-agents",
+    "design-to-code"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "check": "npm run typecheck && npm test && npm run build",
+    "test:ui": "playwright test",
+    "format": "prettier --write \"src/**/*.{ts,html}\" \"tests/**/*.ts\" \"scripts/*.mjs\" playwright.config.ts tsconfig.json package.json",
+    "format:check": "prettier --check \"src/**/*.{ts,html}\" \"tests/**/*.ts\" \"scripts/*.mjs\" playwright.config.ts tsconfig.json package.json",
+    "coverage": "npm run build && c8 --all --include \"src/**/*.ts\" --include \"outputs/quality/ui-coverage.js\" --exclude-after-remap --exclude \"src/model.ts\" --reporter=lcov --reporter=text --reports-dir=outputs/quality/coverage node scripts/coverage.mjs",
+    "quality:dry": "node scripts/quality.mjs dryer --threshold 0.8 src",
+    "quality:crap": "node scripts/quality.mjs crapper --use-existing-coverage --threshold 9.999999 src",
+    "quality:mutate": "node scripts/mutation.mjs"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "1.142.0",
+    "@playwright/test": "1.65.0",
+    "c8": "12.0.0",
+    "esbuild": "0.28.2",
+    "prettier": "3.10.1",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "5.3.0",
+    "@fontsource-variable/geist-mono": "5.3.0",
+    "fflate": "0.8.3"
+  }
+}
