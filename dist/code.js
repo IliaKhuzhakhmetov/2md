@@ -1394,14 +1394,16 @@
     }
     return lines;
   }
-  function paintLines(value, prefix, indent, options) {
+  function paintHeading(paint) {
+    const solid = paint.type === "SOLID" ? compactColor(paint.color) : void 0;
+    if (solid) return `color: ${display(solid)}`;
+    const type = typeof paint.type === "string" ? paint.type.toLowerCase().replace(/_/g, "-") : "unknown paint";
+    return display(type);
+  }
+  function paintLines(value, prefix, indent) {
     const lines = [prefix];
     for (const paint of value.paints) {
-      const solid = paint.type === "SOLID" ? compactColor(paint.color) : void 0;
-      const heading = solid ? `color: ${display(solid)}` : display(
-        typeof paint.type === "string" ? paint.type.toLowerCase().replace(/_/g, "-") : "unknown paint"
-      );
-      lines.push(`${indent}  - ${heading}`);
+      lines.push(`${indent}  - ${paintHeading(paint)}`);
       for (const [key, data] of paintFields(paint, value.assets)) {
         const rendered = data instanceof ShaderParameters || data instanceof SourceValue ? fieldLines(key, data, indent + "    ", {}) : sourceLines(key, data, indent + "    ");
         for (const line of rendered) lines.push(line);
@@ -1426,7 +1428,7 @@
     if (value instanceof FieldGroup) return groupLines(value, prefix, indent, options);
     if (value instanceof TextSegments) return textSegmentLines(value, prefix, indent, options);
     if (value instanceof EffectStack) return effectLines(value, prefix, indent, options);
-    if (value instanceof PaintStack) return paintLines(value, prefix, indent, options);
+    if (value instanceof PaintStack) return paintLines(value, prefix, indent);
     return plainFieldLines(key, value, indent, options, name, prefix);
   }
   function appendHeading(lines, node, parent, depth, options) {

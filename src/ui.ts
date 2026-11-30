@@ -139,7 +139,7 @@ function save(blob: Blob, filename: string) {
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
-copy.addEventListener('click', async () => {
+async function copyPreview() {
   if (copy.disabled || !preview) return;
   const current = preview,
     started = revision;
@@ -156,8 +156,9 @@ copy.addEventListener('click', async () => {
     !copied,
   );
   if (copied) copy.focus();
-});
-download.addEventListener('click', () => {
+}
+copy.addEventListener('click', copyPreview);
+function downloadPreview() {
   if (download.disabled || !preview) return;
   if (assets.checked) {
     begin('download');
@@ -169,7 +170,8 @@ download.addEventListener('click', () => {
   } catch {
     say('Download failed. Try again or copy the preview.', true);
   }
-});
+}
+download.addEventListener('click', downloadPreview);
 refresh.addEventListener('click', invalidate);
 for (const option of [instructions, indentation]) option.addEventListener('change', invalidate);
 for (const radio of document.querySelectorAll<HTMLInputElement>('input[name=unit]'))
@@ -239,7 +241,7 @@ function showResult(message: Result, kind: 'preview' | 'download'): void {
   }
 }
 
-window.addEventListener('message', (event) => {
+function handleHostMessage(event: MessageEvent) {
   const message = readHostMessage(event.data);
   if (!message) return;
   if (message.type === 'selection') {
@@ -269,5 +271,6 @@ window.addEventListener('message', (event) => {
   }
   showResult(message, finished.kind);
   buttons();
-});
+}
+window.addEventListener('message', handleHostMessage);
 send({ type: 'ready' });

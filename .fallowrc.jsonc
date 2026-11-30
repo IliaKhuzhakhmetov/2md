@@ -1,0 +1,8 @@
+{
+  "entry": ["src/main.ts", "src/ui.ts"],
+  "supportEntry": ["scripts/render-cover.mjs"],
+  // The build reads these font files from disk to embed them in the plugin UI.
+  "ignoreDependencies": ["@fontsource-variable/geist", "@fontsource-variable/geist-mono"],
+  "health": { "coverage": "outputs/quality/coverage/coverage-final.json" },
+  "cache": { "dir": "outputs/fallow/cache" }
+}

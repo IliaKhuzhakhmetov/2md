@@ -16,6 +16,8 @@ npm run test:ui
 
 ## Optional analysis
 
+After a successful `npm run coverage`, run `npx fallow@3.51.0 --fail-on-issues` to check unused code, duplication, and complexity. Fallow reads the combined Node and Chromium coverage report from `outputs/quality/coverage/coverage-final.json` when scoring functions.
+
 The `quality:*` commands require Python 3.11+ and these tools:
 
 | Tool | Repository | Tested revision |

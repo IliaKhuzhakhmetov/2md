@@ -32,7 +32,7 @@
     "test:ui": "playwright test",
     "format": "prettier --write \"src/**/*.{ts,html}\" \"tests/**/*.ts\" \"scripts/*.mjs\" playwright.config.ts tsconfig.json package.json",
     "format:check": "prettier --check \"src/**/*.{ts,html}\" \"tests/**/*.ts\" \"scripts/*.mjs\" playwright.config.ts tsconfig.json package.json",
-    "coverage": "npm run build && c8 --all --include \"src/**/*.ts\" --include \"outputs/quality/ui-coverage.js\" --exclude-after-remap --exclude \"src/model.ts\" --reporter=lcov --reporter=text --reports-dir=outputs/quality/coverage node scripts/coverage.mjs",
+    "coverage": "npm run build && c8 --all --include \"src/**/*.ts\" --include \"outputs/quality/ui-coverage.js\" --exclude-after-remap --exclude \"src/model.ts\" --reporter=lcov --reporter=json --reporter=text --reports-dir=outputs/quality/coverage node scripts/coverage.mjs",
     "quality:dry": "node scripts/quality.mjs dryer --threshold 0.8 src",
     "quality:crap": "node scripts/quality.mjs crapper --use-existing-coverage --threshold 9.999999 src",
     "quality:mutate": "node scripts/mutation.mjs"
@@ -42,6 +42,7 @@
     "@playwright/test": "1.65.0",
     "c8": "12.0.0",
     "esbuild": "0.28.2",
+    "fallow": "3.51.0",
     "prettier": "3.10.1",
     "tsx": "4.23.15",
     "typescript": "7.0.2"

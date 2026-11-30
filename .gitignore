@@ -7,8 +7,17 @@ node_modules/
 .env
 .env.*
 !.env.example
-.codex/
-.agents/
+/.codex/*
+!/.codex/config.toml
+!/.codex/hooks.json
+!/.codex/hooks/
+/.codex/hooks/*
+!/.codex/hooks/fallow-gate.sh
+/.agents/*
+!/.agents/skills/
+/.agents/skills/*
+!/.agents/skills/fallow/
+!/.agents/skills/fallow-setup/
 
 # Local output, test reports, and analysis tool directories/symlinks
 /outputs/
