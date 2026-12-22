@@ -106,9 +106,14 @@ const markdown = renderMarkdown(
   { useIndentation: true, sizeUnit: 'px' },
 );
 const ui = await read('dist/ui.html');
-const payload = JSON.stringify({ ui, markdown, nodeCount: nodes.length }).replace(/</g, '\\u003c');
+const { name } = JSON.parse(await read('manifest.json'));
+const payload = JSON.stringify({ name, ui, markdown, nodeCount: nodes.length }).replace(
+  /</g,
+  '\\u003c',
+);
 const bootstrap = `
 const demo = ${payload};
+document.getElementById('plugin-name').textContent = demo.name;
 const plugin = document.querySelector('iframe');
 function send(pluginMessage) { plugin.contentWindow.postMessage({ pluginMessage }, '*'); }
 window.addEventListener('message', ({ source, data }) => {

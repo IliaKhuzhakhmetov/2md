@@ -1,4 +1,4 @@
-# 2md: Figma to Markdown
+# 2md: Design to Markdown
 
 A Figma plugin that exports layout, styles, and text to Markdown for coding agents. Runs locally without modifying your design or making network requests.
 
@@ -9,7 +9,7 @@ A Figma plugin that exports layout, styles, and text to Markdown for coding agen
 The built plugin is included in `dist/`. Node.js is not required to run it.
 
 1. In Figma Desktop, choose **Plugins → Development → Import plugin from manifest…** and select `manifest.json`.
-2. Select one frame, component, component set, or instance and run **2md: Figma to Markdown**.
+2. Select one frame, component, component set, or instance and run **2md: Design to Markdown**.
 3. Review the preview, then click **Copy** or **Download**. Enable **Download with images** in Advanced settings to get a ZIP with image assets.
 
 ## Development
